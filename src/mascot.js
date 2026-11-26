@@ -12,8 +12,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
 // reduced-motion fallback for the studio mascot — same calm render the
 // motion path uses (the old dark screen-face cube read off-family here)
 const STATIC = "/brand/tofu-calm.webp";
@@ -48,6 +46,7 @@ export function initBuddyScrollTop({ lenis, reduced }) {
 export function initBuddy({ reduced }) {
   const buddy = document.querySelector(".it-buddy");
   if (!buddy || reduced) return; // reduced: CSS shows it, statically
+  gsap.registerPlugin(ScrollTrigger); // here, not at import: registering forces a full layout (see main.js)
 
   const eyes = buddy.querySelector(".it-buddy-eyes");
   const face = buddy.querySelector(".it-buddy-face");

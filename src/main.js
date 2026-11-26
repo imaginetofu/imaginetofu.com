@@ -2,11 +2,7 @@
    Lenis + ScrollTrigger wiring, nav, menu, clock; hands
    everything motion-related to motion.js (reduced-motion gated). */
 
-import "./styles/tokens.css";
-import "./styles/base.css";
-import "./styles/sections.css";
-import "./styles/dream-glass.css";
-import "./styles/lite.css";
+// (styles are imported by boot.js, the page entry, which loads this file once the hero has painted)
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,12 +16,11 @@ import { initTileArt } from "./tile-art.js";
 import { initWorkCards } from "./work-cards.js";
 import { initGooeyCards } from "./gooey-cards.js";
 import { initPageTransition } from "./page-transition.js";
-import { TOUCH, initPerf, initFrameWatch } from "./perf.js";
+import { TOUCH, initPerf, initFrameWatch, probeGpu } from "./perf.js";
+import { isPaced, slice } from "./slice.js";
 
-gsap.registerPlugin(ScrollTrigger);
-// phones: the URL bar sliding away fires a resize every few frames; without this ScrollTrigger
-// re-measures every trigger and pin each time, which is the classic mid-scroll hitch on Android
-ScrollTrigger.config({ ignoreMobileResize: true });
+// (ScrollTrigger is registered at the top of the paced start below, not here: registering measures the page,
+// which is a full layout, and at import time that sat in front of the first frame)
 window.gsap = gsap; // console/debug handle (harmless in prod)
 
 const doc = document.documentElement;
@@ -218,23 +213,53 @@ if (timeEl) {
   setInterval(tick, 30_000);
 }
 
-/* ---------- mascots, cursor, motion ---------- */
+/* ---------- mascots, cursor, motion ----------
+   Paced start (Nov 26 2026, see boot.js and slice.js): with the preloader curtain up, the hero has painted before
+   this file runs, and everything below is built in short slices behind the curtain, in the same order as before;
+   the preloader starts once it is all in place. Without a curtain (reduced motion, or arriving through a page
+   transition) nothing is paced and the whole start runs in one go, as it always did, so a half-built hero can
+   never show. */
 
-initStudioMascot({ reduced });
-initBuddy({ reduced, gsap });
-initBuddyScrollTop({ lenis, reduced });
-initCursor({ reduced, gsap });
-initWorkCards({ reduced }); // work cards: poster + hover/in-view scroll loop
-initGooeyCards({ gsap, reduced }); // work cards: gooey blob reveals the loop (desktop, WebGL)
-initPageTransition({ gsap, reduced }); // pixel cells between pages
-initTileArt({ reduced }); // service windows: ascii/pixel canvas (static frame when reduced)
+initPageTransition({ gsap, reduced }); // pixel cells between pages (first: an arriving page clears on its first frames)
 
-if (!reduced) {
-  initPerf({ gsap });
-  initFrameWatch();
-  initMotion({ gsap, ScrollTrigger, lenis });
-  initDreamGlass({ gsap, ScrollTrigger });
-} else {
-  // static page: make sure nothing is left waiting on a reveal
-  ScrollTrigger.refresh();
-}
+if (isPaced()) lenis?.stop(); // the page stays put behind the curtain from the start (the preloader releases it)
+
+(async () => {
+  await slice(); // the imports above (GSAP, Lenis) were one piece of work; the build starts in its own
+  gsap.registerPlugin(ScrollTrigger);
+  // phones: the URL bar sliding away fires a resize every few frames; without this ScrollTrigger
+  // re-measures every trigger and pin each time, which is the classic mid-scroll hitch on Android
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  await slice();
+  if (!reduced) probeGpu(); // desktop tier from the GPU, before any scene reads it
+
+  initStudioMascot({ reduced });
+  initBuddy({ reduced, gsap });
+  initBuddyScrollTop({ lenis, reduced });
+  initCursor({ reduced, gsap });
+  await slice();
+  initWorkCards({ reduced }); // work cards: poster + hover/in-view scroll loop
+  initGooeyCards({ gsap, reduced }); // work cards: gooey blob reveals the loop (desktop, WebGL)
+  initTileArt({ reduced }); // service windows: ascii/pixel canvas (static frame when reduced), drawn on approach
+  await slice();
+
+  if (!reduced) {
+    initPerf({ gsap });
+    initFrameWatch();
+    const startShow = await initMotion({ gsap, ScrollTrigger, lenis }); // every scroll scene, in slices
+    await slice();
+    initDreamGlass({ gsap, ScrollTrigger });
+    await slice();
+    // One full measure now that every trigger exists: ScrollTrigger measures by itself on window load, but a paced
+    // start can finish after that. And one more whenever web fonts land (they move the text, and with it every
+    // trigger below): the old fonts.ready hook fired at once, and for good, if the font files had not started
+    // downloading yet. refresh(true) waits for a pause in scrolling and folds a burst of font files into one pass.
+    if (document.readyState === "complete") ScrollTrigger.refresh();
+    document.fonts?.addEventListener?.("loadingdone", () => ScrollTrigger.refresh(true));
+    await slice();
+    startShow(); // the preloader, then the hero entrance
+  } else {
+    // static page: make sure nothing is left waiting on a reveal
+    ScrollTrigger.refresh();
+  }
+})();

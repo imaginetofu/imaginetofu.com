@@ -6,6 +6,7 @@
 import { CustomEase } from "gsap/CustomEase";
 import { mediaVideo, media, MEDIA_BASE } from "./media.js";
 import { IOS, isOn, LITE, GECKO, isStrained, stillMode } from "./perf.js";
+import { slice, breathe } from "./slice.js";
 
 // the hero cube is position:fixed and rides on into Hello, so its idle loops stay alive for both
 const cubeOn = () => isOn("hero") || isOn("intro");
@@ -56,7 +57,11 @@ const wrapScrub = (word) => {
   return span;
 };
 
-export function initMotion({ gsap, ScrollTrigger, lenis }) {
+// Async since Nov 26 2026: the scenes below are built in slices (await slice() between sections, breathe() inside
+// the two long loops) so the build never holds the main thread in one block. Unpaced (see slice.js) those awaits
+// resolve at once and the whole function still runs in a single turn. Resolves to the function that starts the
+// preloader and the hero entrance; main.js calls it once the dream scene is in place too.
+export async function initMotion({ gsap, ScrollTrigger, lenis }) {
   gsap.registerPlugin(CustomEase);
   // brand reveal ease: cubic-bezier(0.22, 1, 0.36, 1)
   CustomEase.create("itReveal", "M0,0 C0.22,1 0.36,1 1,1");
@@ -1023,6 +1028,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     }
   }
 
+  await slice();
   /* ---------------- hero scroll-out ---------------- */
 
   // cosmos drifts with the scroll (constant overscale hides the travel)
@@ -1052,6 +1058,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
       gsap.to(".it-scroll-cue", { autoAlpha: 1, duration: 0.4, overwrite: "auto" }),
   });
 
+  await slice();
   /* ---------------- intro: scrubbed word reveal + bloom draw ---------------- */
 
   const statement = q(".it-statement");
@@ -1128,6 +1135,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
       .to(dLabels[2], { autoAlpha: 1, duration: 0.15 }, "<0.1");
   }
 
+  await slice();
   /* ---------------- studio: tofu fades in, then supervises the deploy ---------------- */
   /* Sequence: aura blooms → tofu resolves out of a soft blur while the
      figure settles up → glass terminal slides in → typing starts.
@@ -1195,10 +1203,12 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     ScrollTrigger.create({ trigger: studioFig, start: "top 75%", once: true, onEnter: play });
   }
 
+  await slice();
   /* ---------------- masked word reveals for headings ---------------- */
 
-  qa("[data-split]").forEach((el) => {
-    if (el === statement) return;
+  for (const el of qa("[data-split]")) {
+    if (el === statement) continue;
+    await breathe();
     splitWords(el, wrapMask);
     const inners = qa(".it-w-in", el);
     if (GECKO) {
@@ -1206,7 +1216,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
       inners.forEach((w, i) => { w.style.transitionDelay = (i * step).toFixed(3) + "s"; });
       el.classList.add("gk-split");
       ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") });
-      return;
+      continue;
     }
     gsap.set(inners, { yPercent: 118 });
     gsap.to(inners, {
@@ -1215,16 +1225,18 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
       stagger: { amount: 0.4 },
       scrollTrigger: { trigger: el, start: "top 85%", once: true },
     });
-  });
+  }
 
+  await slice();
   /* ---------------- generic reveals ---------------- */
 
-  qa("[data-reveal]").forEach((el) => {
-    if (el.closest(".it-hero")) return; // hero handles its own entrance
+  for (const el of qa("[data-reveal]")) {
+    if (el.closest(".it-hero")) continue; // hero handles its own entrance
+    await breathe();
     if (GECKO) {
       el.classList.add("gk-rv");
       ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => el.classList.add("is-in") });
-      return;
+      continue;
     }
     gsap.fromTo(
       el,
@@ -1235,8 +1247,9 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
       }
     );
-  });
+  }
 
+  await slice();
   /* ---------------- services: scene windows ---------------- */
   // each still drifts a little as it crosses the viewport (the window is
   // a view into a place, not a sticker). CSS owns `scale`; GSAP owns
@@ -1265,6 +1278,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     });
   }
 
+  await slice();
   /* ---------------- dream media: slow scroll drift ---------------- */
   // duo image only — the feature image is owned by the desktop pin
   // timeline (or by the mobile mm block, where it stays in flow).
@@ -1286,6 +1300,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     );
   });
 
+  await slice();
   /* ---------------- responsive scroll scenes ---------------- */
 
   const mm = gsap.matchMedia();
@@ -1895,6 +1910,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     };
   });
 
+  await slice();
   /* ------- After dark: pinned dream scene — ALL widths (Dennis, Jul 2026) -------
      Was desktop-only; mobile now gets the full sleep → wonder × craft → wake
      sequence (layout deltas in the max-width:899px CSS). Created OUTSIDE
@@ -2246,6 +2262,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     }
   }
 
+  await slice();
   /* ---------------- magnetic CTA button ---------------- */
 
   if (matchMedia("(pointer: fine)").matches) {
@@ -2264,6 +2281,7 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     });
   }
 
+  await slice();
   /* ---------------- marquee: hover eases to a crawl ---------------- */
 
   {
@@ -2294,10 +2312,11 @@ export function initMotion({ gsap, ScrollTrigger, lenis }) {
     }
   }
 
+  await slice();
   /* ---------------- housekeeping ---------------- */
 
   ScrollTrigger.sort();
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
-  runPreloader().then(heroIntro);
+  // main.js starts the show once the dream scene is built too, and owns the re-measure when the fonts land
+  return () => runPreloader().then(heroIntro);
 }

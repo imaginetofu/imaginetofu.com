@@ -128,6 +128,35 @@ tofupress.host with the peeking tofu (joy + blink frames).
   IntersectionObserver.
 - Work-card "covers" are CSS gradient/SVG art (token colors only) — no stock.
 
+## Startup: paint first, build in slices (Nov 26 2026)
+PageSpeed had the home page at 71 mobile / 78 desktop (mobile LCP 6.7s, desktop TBT 480ms). The cause was the
+start itself: the entry module built every scene in one synchronous stretch, and when that stretch began before
+the first frame the hero picture waited behind all of it.
+- `index.html` loads `src/boot.js` (styles + a wait for the hero pictures to be decoded and on screen, capped at
+  0.9s), which then imports `src/main.js`. `vite.config.js` adds main's chunks to the `<head>` as modulepreload
+  links (Vite does not do that for a dynamic import), so they still download from the first byte.
+- `src/slice.js`: `slice()` / `breathe()` hand the main thread back between build steps. `main.js` runs the inits
+  in the old order with slices between them; `initMotion` is async, slices at every section, and RETURNS the
+  function that starts the preloader (main calls it after the dream scene is built). `pace(false)` (reduced
+  motion, or arriving through a page transition: no curtain) turns every helper into a no-op, so that start
+  still runs in one go and a half-built hero can never show. Keep new work inside this pattern: nothing heavy
+  at module top level, no new scene before the curtain without a slice.
+- ScrollTrigger is registered in the paced start (registering forces a full layout), the GPU probe is
+  `probeGpu()` (perf.js) instead of import-time code, and triggers are re-measured on every web-font
+  `loadingdone` (the old `fonts.ready` hook could fire before the fonts had started and leave every trigger
+  below the intro about 27px off).
+- Service windows (`tile-art.js`): the canvases are still created at start (motion.js parallaxes them) but the
+  first layout + draw waits until the window is within two screens, one window per idle slot. That draw was the
+  largest single piece of the start.
+- The blink / joy cube frames are `fetchpriority="low"`. The cube's `::before` glow is hidden until `.is-fixed`
+  (it used to paint at the default spot and jump: the page's one layout shift, CLS 0.05).
+- Measured locally (Lighthouse 13, same machine, old build vs new): mobile 69-77 to 92-96 (LCP 3.3s to 2.6s,
+  TBT ~800ms to ~200ms), desktop 91-97 to 100 (TBT ~150ms to ~0, CLS 0.05 to 0). The preloader starts a few
+  frames later than before (it waits for the hero picture); every ScrollTrigger is identical in order and position.
+- Left alone on purpose: web fonts still come from Google (each arriving file re-lays out the page once;
+  self-hosting + preload would fix that but puts ~200KB in front of the hero on slow connections), and media
+  cache lifetime is still one day.
+
 ## /book/ booking page (Oct 22 2026)
 `book/index.html` + `src/book.js` + `src/styles/book.css` (Vite input `book`).
 Every "Book a call" CTA now points to `/book/` (same tab). Three tiles act as a

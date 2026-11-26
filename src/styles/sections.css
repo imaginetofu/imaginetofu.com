@@ -189,6 +189,11 @@
   from { opacity: 0.34; scale: 0.96; }
   to { opacity: 0.5; scale: 1.06; }
 }
+/* Until the script pins the cube to the vortex (.is-fixed, set in motion.js on every width) the glow stays out of
+   the picture: it used to paint at this default spot behind the preloader and then jump to the pinned one, which
+   nobody saw but which counted as the page's one layout shift (CLS 0.05 on desktop). Reduced motion and no-JS never
+   pin the cube, so they keep the glow where it is. */
+html.js:not(.reduced) .it-cube:not(.is-fixed)::before { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .it-cube::before { animation: none; }
 }

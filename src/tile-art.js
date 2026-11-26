@@ -56,6 +56,7 @@ const WARM = [
 const GLYPHS = ["·", ":", "+", "*", "#", "@"];
 
 import { LITE } from "./perf.js";
+import { whenIdle } from "./slice.js";
 
 export function initTileArt({ reduced = false } = {}) {
   const tiles = [...document.querySelectorAll(".it-tile")];
@@ -112,9 +113,31 @@ export function initTileArt({ reduced = false } = {}) {
       layout(R, dpr);
       draw(R, performance.now(), true);
     };
-    if (img.complete && img.naturalWidth) onReady();
-    else img.addEventListener("load", onReady, { once: true });
+    // The first mosaic is laid out and drawn when the window comes within two screens (the observer below), in a
+    // quiet moment, one window at a time. Drawing all three at startup was the largest single piece of the page's
+    // start (three canvases measured and painted for a section three screens down). Until then the tile shows its
+    // still, exactly as it does before the script runs.
+    R.arm = () => {
+      if (R.armed) return;
+      R.armed = true;
+      const go = () => whenIdle(onReady);
+      if (img.complete && img.naturalWidth) go();
+      else img.addEventListener("load", go, { once: true });
+    };
   });
+
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          near.unobserve(e.target);
+          renders.find((r) => r.tile === e.target)?.arm();
+        }),
+      { rootMargin: "200% 0px" }
+    );
+    renders.forEach((R) => near.observe(R.tile));
+  } else renders.forEach((R) => R.arm());
 
   // width changes only: phone URL-bar collapses fire resize with the same width, and re-laying out three canvases + atlases on each is a hitch
   let lastW = innerWidth;
@@ -123,7 +146,8 @@ export function initTileArt({ reduced = false } = {}) {
     renders.forEach((R) => R.ready && (layout(R, dpr), draw(R, performance.now(), true)));
   };
   addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; relayout(); } }, { passive: true });
-  document.fonts?.ready?.then(relayout); // glyph atlas needs the real Space Mono
+  // glyph atlas needs the real Space Mono (ascii windows only; the pixel mosaic has no glyphs to rebuild)
+  document.fonts?.ready?.then(() => { if (renders.some((R) => R.ready && R.mode === "ascii")) relayout(); });
 
   if (reduced) return; // one still frame each, drawn above
 

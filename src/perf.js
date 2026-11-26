@@ -50,7 +50,7 @@ const SECTIONS = [
       motion). Hard evidence flips the tier there: Save-Data / prefers-reduced-data ("save-data"), a dual-core CPU
       ("cores"). Softer signs only become a HINT (html[data-strain-hint]): 3-4 cores, deviceMemory <= 4 (under
       8GB, Chromium only), more than 6e6 physical pixels (4K class, 5K iMac, the 16" retina).
-   2. gpuClass() below, once at module init on the home page (behind the preloader, before motion / dream init),
+   2. gpuClass() below, once per visit on the home page (probeGpu(), behind the preloader, before motion / dream init),
       from the WebGL renderer string of a throwaway context (context lost right after): a software renderer
       (SwiftShader, llvmpipe, Microsoft Basic Render) always strains ("gpu-software"); an integrated GPU (Intel
       HD / UHD / Iris, AMD Radeon(TM) Graphics / Vega / 680M-890M, Mali, Adreno) driving more than 3e6 physical
@@ -107,13 +107,22 @@ function gpuClass() {
   return r ? "other" : "unknown";
 }
 doc.dataset.tier = GECKO ? "gecko" : LITE ? "lite" : strained ? "strained" : "full";
-if (!LITE && !strained && !doc.classList.contains("reduced") && document.querySelector(".it-hero")) {
-  const g = gpuClass();
-  const px = innerWidth * innerHeight * devicePixelRatio * devicePixelRatio;
-  doc.dataset.gpu = g;
-  if (g === "software") strain("gpu-software");
-  else if (g === "igpu" && px > 3e6) strain("gpu-igpu");
-  else if (HINT.includes("px") && g !== "capable") strain("px");
+// Evidence 2 (the GPU) is read by main.js at the top of the start, behind the preloader and before motion / dream
+// init, instead of here at module load: opening a WebGL context is main-thread work, and at import time it ran
+// ahead of the page's first frame (Nov 26 2026).
+let probed = false;
+export function probeGpu() {
+  if (probed) return;
+  probed = true;
+  if (!LITE && !strained && !doc.classList.contains("reduced") && document.querySelector(".it-hero")) {
+    const g = gpuClass();
+    const px = innerWidth * innerHeight * devicePixelRatio * devicePixelRatio;
+    doc.dataset.gpu = g;
+    if (g === "software") strain("gpu-software");
+    else if (g === "igpu" && px > 3e6) strain("gpu-igpu");
+    else if (HINT.includes("px") && g !== "capable") strain("px");
+  }
+  if (stillMode()) markStill();
 }
 if (stillMode()) markStill();
 export function initFrameWatch() {

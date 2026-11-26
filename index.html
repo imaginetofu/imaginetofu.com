@@ -350,10 +350,10 @@
         <img class="it-cube-media" src="/brand/tofu-cube.webp" alt="" width="2048" height="2048" decoding="async" fetchpriority="high" />
         <!-- blink frame: closed-eye render (transparent PNG) crossfaded in
              by JS. onerror removes it gracefully if the asset isn't there. -->
-        <img class="it-cube-media it-cube-blink" src="/brand/tofu-cube-blink.webp" alt="" width="2048" height="2048" decoding="async" onerror="this.remove()" />
+        <img class="it-cube-media it-cube-blink" src="/brand/tofu-cube-blink.webp" alt="" width="2048" height="2048" decoding="async" fetchpriority="low" onerror="this.remove()" />
         <!-- joy frame: happy ≧◡≦ render, crossfaded in on click/poke.
              onerror removes it gracefully if the asset isn't there. -->
-        <img class="it-cube-media it-cube-joy" src="/brand/tofu-cube-joy.webp" alt="" width="2048" height="2048" decoding="async" onerror="this.remove()" />
+        <img class="it-cube-media it-cube-joy" src="/brand/tofu-cube-joy.webp" alt="" width="2048" height="2048" decoding="async" fetchpriority="low" onerror="this.remove()" />
         </div>
       </figure>
 
@@ -1124,6 +1124,6 @@
     </svg>
   </button>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/boot.js"></script>
 </body>
 </html>
