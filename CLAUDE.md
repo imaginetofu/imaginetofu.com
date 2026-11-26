@@ -150,6 +150,9 @@ the first frame the hero picture waited behind all of it.
   largest single piece of the start.
 - The blink / joy cube frames are `fetchpriority="low"`. The cube's `::before` glow is hidden until `.is-fixed`
   (it used to paint at the default spot and jump: the page's one layout shift, CLS 0.05).
+- GA (home page only) loads on the first scroll / tap / key, or in an idle slot 7.5s after load (after the
+  preloader, bloom and hero entrance), 12s after parsing at the latest. A visit that ends before that is not
+  counted. Case pages and /book/ keep the old timing.
 - Measured locally (Lighthouse 13, same machine, old build vs new): mobile 69-77 to 92-96 (LCP 3.3s to 2.6s,
   TBT ~800ms to ~200ms), desktop 91-97 to 100 (TBT ~150ms to ~0, CLS 0.05 to 0). The preloader starts a few
   frames later than before (it waits for the hero picture); every ScrollTrigger is identical in order and position.
