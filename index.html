@@ -1023,8 +1023,34 @@
 
   <!-- =============== FOOTER =============== -->
   <footer class="it-footer">
+    <!-- the ledge: pixel tofus sitting on the footer's top line. Decoration only. They blink, watch the pointer and
+         hop on hover; outside studio hours (weekdays 10 to 5 Pacific, set by src/footer.js) they are all asleep. -->
+    <div class="it-ft-ledge" aria-hidden="true">
+      <span class="it-ft-tofu it-ft-tofu--lone" style="--bd:-1.3s">
+        <svg viewBox="0 0 48 44" focusable="false"><rect class="it-ft-skin" width="48" height="44" rx="12"/><g shape-rendering="crispEdges"><g class="it-ft-eyes"><g class="it-ft-open"><rect x="13" y="18" width="6" height="6"/><rect x="29" y="18" width="6" height="6"/></g><g class="it-ft-shut"><rect x="13" y="22" width="6" height="3"/><rect x="29" y="22" width="6" height="3"/></g></g><g class="it-ft-mouth"><rect x="21" y="31" width="6" height="3"/></g><rect class="it-ft-blush" x="5" y="29" width="6" height="3"/><rect class="it-ft-blush" x="37" y="29" width="6" height="3"/></g></svg>
+      </span>
+      <span class="it-ft-peek">
+        <span class="it-ft-tofu it-ft-tofu--peek" style="--bd:-3.1s">
+          <svg viewBox="0 0 48 44" focusable="false"><rect class="it-ft-skin" width="48" height="44" rx="12"/><g shape-rendering="crispEdges"><g class="it-ft-eyes"><g class="it-ft-open"><rect x="13" y="12" width="6" height="6"/><rect x="29" y="12" width="6" height="6"/></g><g class="it-ft-shut"><rect x="13" y="16" width="6" height="3"/><rect x="29" y="16" width="6" height="3"/></g></g><rect class="it-ft-blush" x="5" y="22" width="6" height="3"/><rect class="it-ft-blush" x="37" y="22" width="6" height="3"/></g></svg>
+        </span>
+      </span>
+      <span class="it-ft-tofu it-ft-tofu--nap">
+        <span class="it-ft-zzz"><i>z</i><i>z</i></span>
+        <svg viewBox="0 0 48 44" focusable="false"><rect class="it-ft-skin" width="48" height="44" rx="12"/><g shape-rendering="crispEdges"><g class="it-ft-eyes"><g class="it-ft-shut"><rect x="13" y="22" width="6" height="3"/><rect x="29" y="22" width="6" height="3"/></g></g><g class="it-ft-mouth"><rect x="22" y="31" width="4" height="4"/></g><rect class="it-ft-blush" x="5" y="29" width="6" height="3"/><rect class="it-ft-blush" x="37" y="29" width="6" height="3"/></g></svg>
+      </span>
+      <span class="it-ft-stack">
+        <span class="it-ft-tofu it-ft-tofu--rider" style="--bd:-0.4s">
+          <svg viewBox="0 0 48 44" focusable="false"><rect class="it-ft-skin" width="48" height="44" rx="12"/><g shape-rendering="crispEdges"><g class="it-ft-eyes"><g class="it-ft-open"><rect x="13" y="18" width="6" height="6"/><rect x="29" y="18" width="6" height="6"/></g><g class="it-ft-shut"><rect x="13" y="22" width="6" height="3"/><rect x="29" y="22" width="6" height="3"/></g></g><g class="it-ft-mouth"><rect x="19" y="31" width="3" height="3"/><rect x="22" y="33" width="4" height="3"/><rect x="26" y="31" width="3" height="3"/></g></g></svg>
+        </span>
+        <span class="it-ft-tofu it-ft-tofu--big" style="--bd:-4.6s">
+          <svg viewBox="0 0 48 44" focusable="false"><rect class="it-ft-skin" width="48" height="44" rx="12"/><g shape-rendering="crispEdges"><g class="it-ft-eyes"><g class="it-ft-open"><rect x="13" y="18" width="6" height="6"/><rect x="29" y="18" width="6" height="6"/></g><g class="it-ft-shut"><rect x="13" y="22" width="6" height="3"/><rect x="29" y="22" width="6" height="3"/></g></g><g class="it-ft-mouth"><rect x="17" y="31" width="3" height="3"/><rect x="20" y="33" width="3" height="3"/><rect x="23" y="31" width="3" height="3"/><rect x="26" y="33" width="3" height="3"/><rect x="29" y="31" width="3" height="3"/></g><rect class="it-ft-blush" x="5" y="29" width="6" height="3"/><rect class="it-ft-blush" x="37" y="29" width="6" height="3"/></g></svg>
+        </span>
+      </span>
+    </div>
+
     <div class="it-footer-top">
-      <p class="it-footer-brand">
+      <div class="it-footer-lead">
+        <p class="it-footer-brand">
         <svg class="it-logo-mark it-logo-mark--still" viewBox="4.9 33 106.99 60" aria-hidden="true">
           <defs>
             <linearGradient id="itg-foot" x1="0" y1="1" x2="1" y2="0">
@@ -1051,22 +1077,50 @@
           <path class="it-lm-spark2" d="M15.96,64.98 Q16.69,66.86 18.56,67.58 Q16.69,68.31 15.96,70.18 Q15.23,68.31 13.36,67.58 Q15.23,66.86 15.96,64.98Z" fill="#9ED9BF" opacity="0.9"/>
         </svg>
         <img class="it-logo-word" src="/brand/logo-wordmark.svg" alt="Imagine Tofu" width="491" height="109" />
-      </p>
-      <nav class="it-footer-links" aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#studio">Studio</a>
-        <a href="#contact">Contact</a>
-        <a href="/services/wordpress">WordPress</a>
-        <a href="/services/shopify">Shopify</a>
-        <a href="/services/website-care">Website care</a>
-      </nav>
+        </p>
+        <!-- DENNIS: closing line + note are a draft, change freely -->
+        <p class="it-footer-line">Imagination, <em>in full bloom.</em></p>
+        <p class="it-footer-note">Web design, motion and care from a <span class="it-nowrap">one-tofu</span> studio in San Leandro, California.</p>
+      </div>
+      <div class="it-footer-cols">
+        <nav class="it-footer-col" aria-label="Footer">
+          <p class="it-footer-label">Explore</p>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#studio">Studio</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="it-footer-col">
+          <p class="it-footer-label">Start something</p>
+          <ul>
+            <li><a href="/book/">Book a call</a></li>
+            <li><a href="mailto:hello@imaginetofu.com">hello@imaginetofu.com</a></li>
+            <li><a href="https://tofupress.host">Tofu care <span class="it-footer-ext" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="it-footer-col">
+          <p class="it-footer-label">Around the web</p>
+          <ul>
+            <li><a href="https://share.google/IMAl6peBGa4In8bUF" target="_blank" rel="noopener">Google profile <span class="it-footer-ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.yelp.com/biz/imagine-tofu-san-leandro" target="_blank" rel="noopener">Yelp <span class="it-footer-ext" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="it-footer-col">
+          <p class="it-footer-label">Studio hours</p>
+          <ul>
+            <li>Weekdays, 10 to 5 Pacific</li>
+            <li><time class="it-local-time">…</time> in San Leandro</li>
+            <li class="it-studio-status" hidden></li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="it-footer-bottom">
       <span class="it-avail"><i class="it-avail-dot"></i>Taking on new projects</span>
       <span>© 2026 Imagine Tofu</span>
-      <span>San Leandro, CA — <time class="it-local-time">…</time></span>
-      <span>Made with 💚 (and tofu)</span>
+      <span class="it-footer-made">Made with <svg class="it-footer-heart" viewBox="0 0 7 6" shape-rendering="crispEdges" role="img" aria-label="love"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg> and tofu</span>
     </div>
   </footer>
 

@@ -334,3 +334,13 @@ draw calls), not GPU-bound. Look identical (two verifiers: desktop + phone scree
   one bad window instead of two. Read `html[data-tier|data-strain|data-strain-hint|data-gpu]`.
 - Numbers (1920x1080, headed, this machine): hero idle main 22.8% -> 14.5%, GPU 37% -> 24%; hero scroll at cpu
   x6 median 33-50ms -> 17ms; services x4 long frames 45 -> 12; After Dark x4 long frames 51 -> 33.
+
+## Footer refresh (Dec 1 2026)
+Footer = closing line ("Imagination, in full bloom.", echoing the hero; line + note are DRAFT copy) + four columns
+(explore / start something / around the web = Google profile + Yelp / studio hours with the live clock) + mono bottom
+row. On the top hairline sits the LEDGE (`.it-ft-ledge`, aria-hidden): five pixel tofus in the corner buddy's drawing
+style (lone, peeker, napper, big + rider). CSS only for breathing, blinking, the peek and the hover hop;
+`src/footer.js` (`initFooter`, called from main.js after the buddy) sets `data-studio="open|closed"` on the footer
+from weekdays 10 to 5 Pacific (closed = every tofu asleep, status line says so) and makes the eyes follow the pointer,
+only on fine pointers and only while the footer is near the screen. Reduced motion: all still. The old ground-coloured
+text/drop shadows (for the footer cube return, removed in Oct) are gone.

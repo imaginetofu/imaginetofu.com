@@ -21,6 +21,7 @@ import { initWorkCards } from "./work-cards.js";
 import { initGooeyCards } from "./gooey-cards.js";
 import { initPageTransition } from "./page-transition.js";
 import { TOUCH, initPerf, initFrameWatch } from "./perf.js";
+import { initFooter } from "./footer.js";
 
 gsap.registerPlugin(ScrollTrigger);
 // phones: the URL bar sliding away fires a resize every few frames; without this ScrollTrigger
@@ -223,6 +224,7 @@ if (timeEl) {
 initStudioMascot({ reduced });
 initBuddy({ reduced, gsap });
 initBuddyScrollTop({ lenis, reduced });
+initFooter({ reduced, touch: TOUCH }); // studio-hours status + ledge tofu eyes (tiny; listens only near the footer)
 initCursor({ reduced, gsap });
 initWorkCards({ reduced }); // work cards: poster + hover/in-view scroll loop
 initGooeyCards({ gsap, reduced }); // work cards: gooey blob reveals the loop (desktop, WebGL)
