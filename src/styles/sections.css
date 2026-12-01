@@ -1949,3 +1949,5 @@ html.js:not(.reduced) #dream > .it-eyebrow,
   .it-work-count { display: inline-block; font-family: var(--it-font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--it-cream-50); font-variant-numeric: tabular-nums; }
   .it-work-count b { font-weight: 400; color: var(--it-peach); }
 }
+.it-tile-foot a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--it-cream) 35%, transparent); text-underline-offset: 0.22em; position: relative; z-index: 2; }
+.it-tile-foot a:hover, .it-tile-foot a:focus-visible { color: var(--it-mint); }

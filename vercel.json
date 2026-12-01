@@ -90,12 +90,12 @@
     },
     {
       "source": "/website-maintenance",
-      "destination": "/#services",
+      "destination": "/services/website-care",
       "permanent": true
     },
     {
       "source": "/website-maintenance/",
-      "destination": "/#services",
+      "destination": "/services/website-care",
       "permanent": true
     },
     {

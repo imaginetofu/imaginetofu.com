@@ -488,3 +488,19 @@ html.js:not(.reduced) [data-cs-reveal].is-in {
 
 /* pending beats any later display rule on media */
 .is-pending img, .is-pending video { display: none !important; }
+
+/* ---------- write-up: the full story as plain text (Dec 2026) ---------- */
+.it-cs-write-in { max-width: 68ch; }
+.it-cs-write .it-h2 { margin-bottom: 1rem; }
+.it-cs-write-lede { margin: 0 0 1.6rem; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.6; color: var(--it-cream); }
+.it-cs-write-h { margin: 1.8rem 0 0.5rem; font-family: var(--it-font-accent); font-style: italic; font-weight: 400; font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: var(--it-mint); }
+.it-cs-write-in > p:not(.it-eyebrow):not(.it-cs-write-lede) { margin: 0; line-height: 1.7; color: var(--it-cream-80); }
+.it-cs-write-in > p a, .it-cs-write-in a { color: var(--it-mint); text-underline-offset: 0.2em; }
+.it-cs-qa-q { margin: 2.6rem 0 0.8rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.it-cs-write-in .it-eyebrow + .it-cs-qa-q { margin-top: 0.4rem; }
+.it-cs-rel { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--it-cream-28); }
+.it-cs-rel li { border-bottom: 1px solid var(--it-cream-28); }
+.it-cs-rel a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.2rem; padding: 1.1rem 0; color: var(--it-cream); text-decoration: none; }
+.it-cs-rel-name { font-family: var(--it-font-display); font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.it-cs-rel a:hover .it-cs-rel-name, .it-cs-rel a:focus-visible .it-cs-rel-name { color: var(--it-mint); }
+.it-cs-rel .it-cs-mono { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--it-cream-65); }

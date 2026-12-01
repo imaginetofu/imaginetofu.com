@@ -29,6 +29,12 @@ Imagine Tofu is run by Dennis. It works with founders, makers, small businesses,
 - [Vision Quest Events](https://imaginetofu.com/work/visionquest): festival website for Vision Quest Events and A State of Tramce.
 - [Omega GTI](https://imaginetofu.com/work/omegagti): WordPress rebuild for an electronic components sourcing and supply chain company.
 
+## Service pages
+
+- [WordPress websites](https://imaginetofu.com/services/wordpress): custom WordPress builds in Bricks Builder and Elementor, WooCommerce stores, Elementor to Bricks migrations.
+- [Shopify stores](https://imaginetofu.com/services/shopify): Shopify design and WooCommerce to Shopify migrations.
+- [Website care plans](https://imaginetofu.com/services/website-care): WordPress updates, backups, monitoring, monthly health reports and malware cleanup, through TofuPress.
+
 ## Pages
 
 - [Home](https://imaginetofu.com/): studio overview, selected work, services and contact.
