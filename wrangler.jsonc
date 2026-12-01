@@ -13,5 +13,7 @@
     { "pattern": "www.imaginetofu.com", "custom_domain": true }
   ],
   // the *.workers.dev address served an indexable copy of the site; the real domain is the only address now
-  "workers_dev": false
+  "workers_dev": false,
+  // branch builds run `wrangler preview`, which needs this block (empty = inherit everything above)
+  "previews": {}
 }
