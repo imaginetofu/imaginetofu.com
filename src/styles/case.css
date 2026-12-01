@@ -504,3 +504,87 @@ html.js:not(.reduced) [data-cs-reveal].is-in {
 .it-cs-rel-name { font-family: var(--it-font-display); font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 .it-cs-rel a:hover .it-cs-rel-name, .it-cs-rel a:focus-visible .it-cs-rel-name { color: var(--it-mint); }
 .it-cs-rel .it-cs-mono { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--it-cream-65); }
+
+/* ================= Service pages (Dec 2026): hero devices, what-you-get, two-column Q&A, picture cards ================= */
+.it-svc-hero-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+@media (min-width: 1000px) { .it-svc-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.it-svc-hero .it-cs-sub { max-width: 34rem; }
+.it-svc-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
+.it-svc-textlink { color: var(--it-cream-80); text-decoration: none; font-size: 0.95rem; }
+.it-svc-textlink:hover, .it-svc-textlink:focus-visible { color: var(--it-mint); }
+.it-svc-hero .it-cs-facts { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+/* laptop + phone, CSS-drawn */
+.it-svc-devices { position: relative; margin: 0; padding: 0 0 2.4rem 0; }
+.it-svc-laptop { display: block; position: relative; border-radius: 14px; overflow: hidden; background: var(--it-ground);
+  border: 1px solid var(--it-cream-28); box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--it-mint) 35%, transparent), 0 2px 0 color-mix(in srgb, var(--it-cream) 10%, transparent) inset;
+  transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transform-origin: 70% 50%;
+  transition: transform 1s var(--it-ease-reveal); }
+.it-svc-bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--it-cream-28); background: color-mix(in srgb, var(--it-cream) 4%, var(--it-ground)); }
+.it-svc-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--it-cream-28); }
+.it-svc-bar i:first-child { background: color-mix(in srgb, var(--it-peach) 70%, transparent); }
+.it-svc-bar i:nth-child(2) { background: color-mix(in srgb, var(--it-mint) 60%, transparent); }
+.it-svc-laptop img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.it-svc-phone { position: absolute; right: -2%; bottom: 0; width: 24%; border-radius: 20px; overflow: hidden; border: 5px solid color-mix(in srgb, var(--it-cream) 10%, var(--it-ground));
+  box-shadow: 0 24px 60px -18px color-mix(in srgb, var(--it-ground) 90%, transparent), 0 0 0 1px var(--it-cream-28);
+  transition: transform 1s var(--it-ease-reveal); }
+.it-svc-phone img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+.it-svc-devices figcaption { position: absolute; left: 0; bottom: 0; font-size: 0.68rem; letter-spacing: 0.14em; color: var(--it-cream-50); }
+@media (hover: hover) {
+  .it-svc-devices:hover .it-svc-laptop { transform: perspective(1400px) rotateY(-2deg) rotateX(0deg); }
+  .it-svc-devices:hover .it-svc-phone { transform: translateY(-8px); }
+}
+@media (max-width: 999px) { .it-svc-laptop { transform: none; } .it-svc-phone { right: 2%; width: 26%; } }
+
+/* what you get */
+.it-svc-gets { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.it-svc-get { position: relative; padding: 1.6rem 1.5rem 1.7rem; border-radius: 18px; overflow: hidden;
+  background: color-mix(in srgb, var(--it-cream) 4%, var(--it-ground)); border: 1px solid var(--it-cream-28);
+  transition: border-color 0.6s var(--it-ease-reveal), transform 0.6s var(--it-ease-reveal); }
+.it-svc-get::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--it-mint) 16%, transparent), transparent); pointer-events: none; transition: opacity 0.6s; opacity: 0.6; }
+.it-svc-get:nth-child(even)::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--it-peach) 14%, transparent), transparent); }
+.it-svc-get:hover { border-color: color-mix(in srgb, var(--it-mint) 45%, transparent); transform: translateY(-2px); }
+.it-svc-get:hover::after { opacity: 1; }
+.it-svc-get-n { font-size: 0.7rem; letter-spacing: 0.16em; color: var(--it-peach); }
+.it-svc-get-t { margin: 1.6rem 0 0.5rem; font-family: var(--it-font-display); font-weight: 500; font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.2; color: var(--it-cream); }
+.it-svc-get-d { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--it-cream-65); }
+
+/* Lion Card screens */
+.it-svc-shots { margin-top: 2.2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.it-svc-shot { margin: 0; }
+.it-svc-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--it-cream-28); }
+.it-svc-shot figcaption { margin-top: 0.8rem; font-size: 0.68rem; letter-spacing: 0.14em; color: var(--it-cream-50); }
+
+/* two-column Q&A */
+.it-svc-qa { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--it-cream-28); }
+.it-svc-qa-item { display: grid; gap: 0.8rem 3rem; padding: clamp(1.8rem, 3.5vw, 2.6rem) 0; border-bottom: 1px solid var(--it-cream-28); }
+@media (min-width: 900px) { .it-svc-qa-item { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.it-svc-qa-q { display: flex; gap: 1rem; align-items: baseline; }
+.it-svc-qa-q .it-cs-mono { font-size: 0.7rem; letter-spacing: 0.16em; color: var(--it-peach); flex: none; }
+.it-svc .it-svc-qa-q .it-cs-qa-q { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.2; }
+.it-svc-qa-a .it-cs-write-lede { margin: 0 0 0.9rem; }
+.it-svc-qa-a p { margin: 0; line-height: 1.7; color: var(--it-cream-80); }
+.it-svc-qa-a p + p { color: var(--it-cream-65); }
+.it-svc-qa-a a { color: var(--it-mint); text-underline-offset: 0.2em; }
+
+/* related work as picture cards */
+.it-svc-cards { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.6rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.it-svc-cards.is-single { grid-template-columns: minmax(0, 46rem); }
+.it-svc-card { display: grid; gap: 0.35rem; color: var(--it-cream); text-decoration: none; }
+.it-svc-card-shot { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--it-cream-28); margin-bottom: 0.7rem; }
+.it-svc-card-shot img { display: block; width: 100%; height: auto; transition: transform 1.1s var(--it-ease-reveal); }
+.it-svc-card:hover .it-svc-card-shot img, .it-svc-card:focus-visible .it-svc-card-shot img { transform: scale(1.04); }
+.it-svc-card-name { font-family: var(--it-font-display); font-size: clamp(1.3rem, 2vw, 1.6rem); transition: color 0.4s; }
+.it-svc-card:hover .it-svc-card-name, .it-svc-card:focus-visible .it-svc-card-name { color: var(--it-mint); }
+.it-svc-card-tag { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--it-cream-50); }
+
+html.reduced .it-svc-laptop, html.reduced .it-svc-phone, html.reduced .it-svc-get, html.reduced .it-svc-card-shot img { transition: none; }
+@media (prefers-reduced-motion: reduce) { .it-svc-laptop { transform: none; } .it-svc-devices:hover .it-svc-phone, .it-svc-get:hover { transform: none; } }
+/* service page fixes */
+.it-svc-laptop { width: 92%; }
+.it-svc-phone { right: 0; }
+.it-svc-devices figcaption { max-width: 62%; line-height: 1.6; }
+.it-svc-hero .it-cs-aura { -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.it-svc-more { margin: 2rem 0 0; }
+@media (max-width: 999px) { .it-svc-laptop { width: 88%; } .it-svc-phone { right: 0; width: 27%; } .it-svc-devices { padding-bottom: 3.4rem; } }
