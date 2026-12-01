@@ -7,7 +7,7 @@ Imagine Tofu is run by Dennis. It works with founders, makers, small businesses,
 ## Services
 
 - Web design: custom design for marketing sites, portfolios and online stores.
-- WordPress builds: Bricks Builder, Elementor and WooCommerce sites.
+- WordPress builds: Bricks Builder, Elementor, Avada, Betheme and WooCommerce sites.
 - Shopify builds: custom Shopify storefronts, including migrations from WooCommerce.
 - Custom builds: hand-coded sites (Vite, GSAP, three.js) when a template would hold the idea back.
 - Motion and interaction: scroll animation, micro-interactions and 3D on the web.
@@ -31,7 +31,7 @@ Imagine Tofu is run by Dennis. It works with founders, makers, small businesses,
 
 ## Service pages
 
-- [WordPress websites](https://imaginetofu.com/services/wordpress): custom WordPress builds in Bricks Builder and Elementor, WooCommerce stores, Elementor to Bricks migrations.
+- [WordPress websites](https://imaginetofu.com/services/wordpress): custom WordPress builds in Bricks Builder, Elementor, Avada and Betheme, WooCommerce stores, moves to Bricks.
 - [Shopify stores](https://imaginetofu.com/services/shopify): Shopify design and WooCommerce to Shopify migrations.
 - [Website care plans](https://imaginetofu.com/services/website-care): WordPress updates, backups, monitoring, monthly health reports and malware cleanup, through TofuPress.
 
