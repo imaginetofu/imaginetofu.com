@@ -46,6 +46,8 @@
   white-space: nowrap;
 }
 .is-pending > .it-cs-pending, .is-pending .it-cs-pending { display: block; }
+/* label lives in CSS so crawlers never read "clip pending" */
+.it-cs-pending::before { content: attr(data-l); }
 .is-pending img, .is-pending video { display: none; }
 .is-pending {
   background:

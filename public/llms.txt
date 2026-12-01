@@ -1,0 +1,35 @@
+# Imagine Tofu
+
+> Imagine Tofu is a one-person web design studio in San Leandro, CA that designs, builds and looks after WordPress, Shopify and custom websites, with thoughtful motion built in.
+
+Imagine Tofu is run by Dennis. It works with founders, makers, small businesses, event producers and small teams across the San Francisco Bay Area and the rest of the United States. Every project is designed and built by the same person, then maintained after launch.
+
+## Services
+
+- Web design: custom design for marketing sites, portfolios and online stores.
+- WordPress builds: Bricks Builder, Elementor and WooCommerce sites.
+- Shopify builds: custom Shopify storefronts, including migrations from WooCommerce.
+- Custom builds: hand-coded sites (Vite, GSAP, three.js) when a template would hold the idea back.
+- Motion and interaction: scroll animation, micro-interactions and 3D on the web.
+- Website care plans: updates, monitoring, backups and security, through TofuPress (https://tofupress.host).
+
+## Contact
+
+- Book a free call: https://imaginetofu.com/book/
+- Email: dennis@imaginetofu.com
+- Location: San Leandro, CA (works remotely with clients anywhere in the US)
+
+## Case studies
+
+- [Mariposa Coffee Bar](https://imaginetofu.com/work/mariposa): custom website for a Cuban and Vietnamese inspired coffee bar in Santa Cruz, with a 3D phin that drips as you scroll, the full menu on the page, and supper-club seats sold online.
+- [Lemonad Media](https://imaginetofu.com/work/lemonadmedia): portfolio site for a food and hospitality photographer in the San Francisco Bay Area.
+- [National Entity Productions](https://imaginetofu.com/work/nationalentity): motion-led website for a Sacramento event production company.
+- [Tramokyo](https://imaginetofu.com/work/tramokyo): event site with registration for a four-night gathering in Landers, California.
+- [Lion Card](https://imaginetofu.com/work/lioncard): luxury Shopify store for custom metal credit cards, moved from WooCommerce.
+- [Vision Quest Events](https://imaginetofu.com/work/visionquest): festival website for Vision Quest Events and A State of Tramce.
+- [Omega GTI](https://imaginetofu.com/work/omegagti): WordPress rebuild for an electronic components sourcing and supply chain company.
+
+## Pages
+
+- [Home](https://imaginetofu.com/): studio overview, selected work, services and contact.
+- [Book a call](https://imaginetofu.com/book/): free 30 or 60 minute calls for new sites, redesigns and care plan check-ins.

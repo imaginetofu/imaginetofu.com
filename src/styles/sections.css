@@ -737,6 +737,8 @@
 .it-art-shot.is-pending .it-shot-poster,
 .it-art-shot.is-pending .it-shot-loop { display: none; }
 .it-art-shot.is-pending .it-shot-pending { display: block; }
+/* label lives in CSS so crawlers never read "capture pending" */
+.it-shot-pending::before { content: attr(data-l); }
 html.reduced .it-shot-loop { display: none; }
 
 /* teaser card */
