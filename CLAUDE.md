@@ -141,7 +141,7 @@ per-type daily caps 2/1/1.
 
 ## Copy voice
 Warm, plain-spoken, no-pressure. "Soft on the pitch, firm on the follow-through."
-Real links: /book/ (TidyCal at book.imaginetofu.com) · dennis@imaginetofu.com. No fabricated
+Real links: /book/ (TidyCal at book.imaginetofu.com) · hello@imaginetofu.com. No fabricated
 testimonials, stats, or social links.
 
 ## Type refresh (Oct 22 2026, Dennis override of the skill's Fraunces-display lock)
